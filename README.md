@@ -14,6 +14,10 @@ This is the main study screen where you flip through flashcards one at a time. Y
 
 This screen shows all 100 flashcards in a scrollable list. Each card has a colored badge showing whether it's Known (green) or Still Learning (orange). At the top you can see your progress and there's a button to reset all progress.
 
+## Demo video
+
+Screen recording of the app running on a phone (Study and Manage tabs, flip, marking cards, persistence): [YouTube Shorts demo](https://youtube.com/shorts/7-48PmHGH6E?feature=share)
+
 ## Setup & Run Instructions
 
 1. Clone the repository:
