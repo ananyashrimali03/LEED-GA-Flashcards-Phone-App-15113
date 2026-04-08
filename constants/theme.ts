@@ -27,6 +27,16 @@ export const Colors = {
   },
 };
 
+export const AppColors = {
+  background: '#F5F5F5',
+  card: '#FFFFFF',
+  known: '#4CAF50',
+  stillLearning: '#FF9800',
+  textPrimary: '#11181C',
+  textSecondary: '#687076',
+  border: '#E0E0E0',
+};
+
 export const Fonts = Platform.select({
   ios: {
     /** iOS `UIFontDescriptorSystemDesignDefault` */
