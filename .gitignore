@@ -38,6 +38,9 @@ yarn-error.*
 
 app-example
 
+# Large PDF text extract (regenerate with scripts/extract_leed_pdf.py)
+data/_pdf_extract.txt
+
 # generated native folders
 /ios
 /android

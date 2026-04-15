@@ -21,7 +21,7 @@ export default function ManageScreen() {
   const handleReset = useCallback(() => {
     Alert.alert(
       'Reset All Progress',
-      'This will mark all 100 cards as "Still Learning". Are you sure?',
+      `This will mark all ${totalCards} cards as "Still Learning". Are you sure?`,
       [
         { text: 'Cancel', style: 'cancel' },
         {
@@ -31,7 +31,7 @@ export default function ManageScreen() {
         },
       ]
     );
-  }, [resetAll]);
+  }, [resetAll, totalCards]);
 
   const renderItem = useCallback(
     ({ item }: { item: Flashcard }) => {

@@ -173,3 +173,10 @@ No [FAIL] items were found. All fixes were verified with zero lint errors.
 - Reviewed and approved the implementation plan before allowing any code changes
 - Will fill in README.md placeholder sections manually
 - Will record the demo video manually
+- Prompted to update the flashcard text to include multiple choice options
+
+---
+
+## Deck migration — LEED GA Question Bank 2025
+
+The deck was later regenerated from **LEED GA Question Bank 2025 (1).pdf** (extract via `scripts/extract_leed_pdf.py`, parse via `scripts/build_questions_from_extract.py`) into `data/questions.ts` (**218** flashcards). The build script skips page-break lines while collecting stems and options so `--- PAGE N ---` does not appear in card text. README, SPEC, REVIEW, the PLAN mermaid diagram, and the Manage tab reset confirmation use the new deck size or generic wording.

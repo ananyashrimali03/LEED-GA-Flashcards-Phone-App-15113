@@ -1,6 +1,6 @@
 # AI Code Review — LEED GA Flashcard App
 
-**Reviewed by:** Cursor Agent (Claude) — second-pass review session
+**Reviewed by:** Cursor Agent (Opus 4.6) — second-pass review session
 **Date:** April 8, 2026
 **Reviewed against:** SPEC.md acceptance criteria + general code quality
 
@@ -8,10 +8,10 @@
 
 ## Acceptance Criteria
 
-### 1. [PASS] App opens to Study screen showing Card 1 of 100
+### 1. [PASS] App opens to Study screen showing Card 1 of the full deck
 - `app/(tabs)/index.tsx` is the first tab (`name="index"` in `_layout.tsx`)
 - `currentIndex` initializes to `0`, display reads `Card {currentIndex + 1} of {filteredCards.length}`
-- When filter is `"all"`, `filteredCards` = full 100-item array
+- When filter is `"all"`, `filteredCards` = full `questions` array (218 items)
 
 ### 2. [PASS] Tapping a card flips it to show the correct answer
 - `Pressable` wraps the card at line 173 with `onPress={flipCard}`
@@ -43,8 +43,8 @@
 - Switching filter resets `currentIndex` to 0 and resets the flip
 - Empty state handled: when all cards are known, shows message + "Show All Cards" button
 
-### 8. [PASS] Manage screen shows all 100 cards with correct badges
-- `FlatList` at line 88 uses `data={questions}` (all 100 cards, unfiltered)
+### 8. [PASS] Manage screen shows all cards with correct badges
+- `FlatList` uses `data={questions}` (full deck, unfiltered)
 - Each row shows `#{id}`, truncated question text (2 lines), and colored status badge
 - Badge text: "Known" (green) or "Learning" (orange)
 
@@ -58,9 +58,9 @@
 - Every `setStatus` and `resetAll` call writes to AsyncStorage synchronously via `persist()`
 - Data stored as JSON under key `"card_statuses"`
 
-### 11. [PASS] App starts without errors and all 100 questions load
+### 11. [PASS] App starts without errors and all questions load
 - All imports resolve correctly (verified via linter — zero errors)
-- `data/questions.ts` exports exactly 100 items (verified via grep count)
+- `data/questions.ts` exports 218 items (LEED GA Question Bank 2025)
 - TypeScript types are consistent across all files
 - Loading state shows `ActivityIndicator` while AsyncStorage reads
 
@@ -101,7 +101,7 @@
 
 ### 17. [PASS] React Native best practices
 - `SafeAreaView` used on both screens to avoid notch/status bar overlap
-- `FlatList` used instead of `ScrollView` for the 100-item list (virtualized rendering)
+- `FlatList` used instead of `ScrollView` for the full deck list (virtualized rendering)
 - `react-native-reanimated` animations run on native UI thread
 - No inline anonymous functions in performance-critical paths (renderItem is memoized)
 

@@ -12,7 +12,7 @@ This is the main study screen where you flip through flashcards one at a time. Y
 
 ### Manage Screen (Second Tab)
 
-This screen shows all 100 flashcards in a scrollable list. Each card has a colored badge showing whether it's Known (green) or Still Learning (orange). At the top you can see your progress and there's a button to reset all progress.
+This screen shows every flashcard from the LEED GA Question Bank 2025 deck in a scrollable list. Each card has a colored badge showing whether it's Known (green) or Still Learning (orange). At the top you can see your progress and there's a button to reset all progress.
 
 ## Demo video
 
@@ -50,7 +50,7 @@ Screen recording of the app running on a phone (Study and Manage tabs, flip, mar
 - `@react-native-async-storage/async-storage` for local data persistence
 - `react-native-reanimated` for card flip animation
 
-No API keys or backend services are required. All 100 questions are bundled in the app.
+No API keys or backend services are required. All questions are bundled in the app.
 
 ## One Thing I Learned
 
@@ -58,7 +58,7 @@ In HW8, I realised the power of planning well. And so I wanted to be really clea
 
 ## Technical Notes
 
-- All 100 LEED GA Mock Exam 1 questions are stored in `data/questions.ts`
+- The full question bank lives in `data/questions.ts` (LEED GA Question Bank 2025; regenerate from the PDF with `scripts/extract_leed_pdf.py` and `scripts/build_questions_from_extract.py`)
 - Card progress (Known / Still Learning) is persisted via AsyncStorage and survives app restarts
 - The card flip uses a Y-axis rotation animation built with `react-native-reanimated`
 - The app uses a light-only theme with a consistent green (#4CAF50) and orange (#FF9800) color scheme

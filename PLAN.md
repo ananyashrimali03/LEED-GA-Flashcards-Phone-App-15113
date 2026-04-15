@@ -1,4 +1,4 @@
-# LEED GA Flashcard App -- Implementation Plan
+# LEED GA Flashcard App -- Implementation Plan (Created using agents-auto in cursor)
 
 > This plan was created by the AI agent (Cursor + Claude) in Plan mode before any code was written. The student reviewed and approved each step before the agent began implementation.
 
@@ -172,7 +172,7 @@ graph TD
         Manage["Manage Screen<br/>explore.tsx"]
     end
 
-    Data["data/questions.ts<br/>100 Flashcards"]
+    Data["data/questions.ts<br/>218 Flashcards"]
     Hook["hooks/use-card-status.ts<br/>Status + Persistence"]
     Storage["AsyncStorage<br/>card_statuses key"]
 
